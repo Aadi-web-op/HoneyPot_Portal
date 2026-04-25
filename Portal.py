@@ -12,7 +12,7 @@ st.set_page_config(
     page_title="TRINETRA PORTAL | Command Center",
     page_icon="🪤",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # Load Custom CSS
@@ -64,9 +64,27 @@ st.markdown(
                 70% { box-shadow:0 0 0 10px rgba(0,232,123,0); }
                 100% { box-shadow:0 0 0 0 rgba(0,232,123,0); }
             }
+            .nav-item {
+                color: #94a3b8;
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
         </style>
     """,
     unsafe_allow_html=True)
+
+# --- NAVBAR ---
+nav1, nav2, nav3, nav4 = st.columns([2, 3, 4, 2])
+with nav1:
+    st.button("RESET NEURAL FEED", use_container_width=True)
+with nav2:
+    st.markdown("<div style='padding-top: 8px; text-align: center;'><span style='color: #10b981; font-weight: bold;'>🟢 Operational Status: NOMINAL</span></div>", unsafe_allow_html=True)
+with nav3:
+    st.markdown("<div style='padding-top: 8px; text-align: center;'><span class='nav-item'>TRAP ANALYSIS v1.0 | Intelligence Command Center</span></div>", unsafe_allow_html=True)
+with nav4:
+    st.markdown("<div style='padding-top: 8px; text-align: right;'><span class='nav-item'>HackForIndia 2026</span></div>", unsafe_allow_html=True)
+
+st.markdown("<hr style='margin-top: 10px; margin-bottom: 24px; border-color: rgba(255,255,255,0.1);'>", unsafe_allow_html=True)
 
 # --- KPI SECTION ---
 data = fetch_intel_data()
@@ -231,14 +249,3 @@ with tab3:
         """, unsafe_allow_html=True)
     else:
         st.warning("Please enter a valid decryption token from a Victim's Incident Report PDF.")
-
-# --- SIDEBAR ---
-st.sidebar.markdown("### SYSTEM CONTROLS")
-st.sidebar.button("RESET NEURAL FEED")
-st.sidebar.info("Operational Status: NOMINAL")
-st.sidebar.markdown("---")
-st.sidebar.markdown("""
-    **TRAP ANALYSIS v1.0**  
-    *Intelligence Command Center*  
-    HackForIndia 2026
-""")
